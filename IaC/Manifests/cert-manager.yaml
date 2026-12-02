@@ -24,7 +24,6 @@ spec:
         recurse: true
         include: "*.yaml"
         exclude: values.yaml
-  sources: []
   project: default
   syncPolicy:
     syncOptions:
