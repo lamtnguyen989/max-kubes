@@ -7,13 +7,23 @@ spec:
   destination:
     namespace: cert-manager
     server: https://kubernetes.default.svc
-  source:
-    path: IaC/cert-manager
-    repoURL: git@github.com:lamtnguyen989/max-kubes.git
-    targetRevision: HEAD
-    directory:
-      recurse: true
-      include: "*.yaml"
+  sources:
+    - repoURL: https://charts.jetstack.io
+      chart: cert-manager
+      targetRevision: 1.21.3
+      helm:
+        valueFiles:
+          - $values/IaC/cert-manager/values.yaml
+    - repoURL: git@github.com:lamtnguyen989/max-kubes.git
+      targetRevision: HEAD
+      ref: values
+    - repoURL: git@github.com:lamtnguyen989/max-kubes.git
+      targetRevision: HEAD
+      path: IaC/cert-manager
+      directory:
+        recurse: true
+        include: "*.yaml"
+        exclude: values.yaml
   sources: []
   project: default
   syncPolicy:
@@ -23,4 +33,3 @@ spec:
       prune: true
       selfHeal: true
       enabled: true
-
